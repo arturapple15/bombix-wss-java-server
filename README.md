@@ -1,2 +1,27 @@
 # bombix-wss-java-server
-Fan-made WSS server for Bombix (Wormix Steam 2.6.21.0), Java 17 + Netty. Game files (SWF/EXE/DLL/assets) are NOT included. For preservation/research; non-commercial; not affiliated with the game's rights holders.
+
+Фанатский локальный/LAN WSS-сервер для **Bombix (Wormix Steam 2.6.21.0)** на **Java 17 + Netty**.
+
+> **Файлы игры НЕ включены.** В репозитории нет SWF, EXE, DLL, APK, OBB, ассетов, сейвов, сертификатов и secretKey.
+> Здесь только Java-код сервера, тесты и документация.
+> Фанатский проект, некоммерческий, для сохранения/исследования. Не связан с Pragmatix, не одобрен и не спонсируется ею.
+> Все товарные знаки, названия, ассеты и права на **Wormix / Bombix** принадлежат **Pragmatix** и их правообладателям.
+
+## Возможности
+- WSS/TLS-сервер (путь `/wormix-steam-1.0/wss/`, subprotocol `wormix-steam-1.0`)
+- 7-байтовый заголовок + подпись MD5(body+secretKey)
+- Логин (`LoginByProfileStringId`), Connect, Ping/Pong, сохранение/загрузка профиля (`players/*.json`)
+- Обучение, магазин, крафт, награды за уровень, статистика, достижения, гардероб, смена имени (`SetName`)
+- Кланы, казна клана, клановый чат, рейтинг/лига, ежедневная ротация супербоссов
+- Боссы, кооп-боссы (101..106), супербоссы, PvP-дуэли (PvP-порт 60802), друзья/команда, боты (41, наём за фузы/рубины)
+- Оффлайн-донат (`SteamTransactionInit/Commit`)
+
+## Требования
+- **Java 17+**
+- Maven (или `./mvnw`)
+- Свой клиент Bombix + Goldberg Steam Emulator (не входят в репозиторий)
+- Пропатченный хост/порт клиента (`127.0.0.1` или LAN IP) — скрипты патча не входят
+
+## Сборка
+```bash
+./mvnw package
